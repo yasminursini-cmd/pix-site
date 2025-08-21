@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Botão Copiar PIX</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+    #pixCode {
+      width: 100%;
+      padding: 10px;
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+    button {
+      padding: 10px 15px;
+      font-size: 14px;
+      cursor: pointer;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 6px;
+    }
+    button:hover {
+      background-color: #45a049;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Código PIX</h2>
+  <textarea id="pixCode" readonly>
+00020101021126490014br.gov.bcb.pix0114467174930001860209Confraria5204000053039865802BR5925CONFRARIA DENOBILE COMERC6008BRASILIA62070503***6304A863
+  </textarea>
+  <br>
+  <button onclick="copiarPIX()">Copiar Código PIX</button>
+
+  <script>
+    function copiarPIX() {
+      const pixText = document.getElementById("pixCode");
+      pixText.select();
+      pixText.setSelectionRange(0, 99999); // Para mobile
+      document.execCommand("copy");
+      alert("Código PIX copiado!");
+    }
+  </script>
+
+</body>
+</html>
